@@ -1,0 +1,142 @@
+/* Configuración general */
+:root {
+    --primary: #ff8fa3; /* Rosa Donut */
+    --bg-color: #fff0f3; /* Fondo suave */
+    --card-bg: #ffffff;
+    --text-color: #595959;
+}
+
+body {
+    font-family: 'Fredoka', sans-serif; /* Fuente redondeada */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.main-wrapper {
+    max-width: 900px;
+    width: 100%;
+    text-align: center;
+}
+
+.titulo {
+    color: #d63384;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+/* --- AQUÍ ORDENAMOS LO QUE CREA TU JS --- */
+
+#itemsTiendas {
+    display: grid;
+    /* Esto crea columnas automáticas. Si es pantalla grande pone 4, si es cel pone 1 */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); 
+    gap: 20px; /* Espacio entre tiendas */
+    margin-bottom: 30px;
+}
+
+/* Estilizamos los <p> que tu JS crea como si fueran tarjetas */
+#itemsTiendas p {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(255, 143, 163, 0.15); /* Sombra suave */
+    display: flex;
+    flex-direction: column; /* Pone el label arriba y el input abajo */
+    align-items: flex-start;
+    margin: 0; /* Quitamos el margen por defecto del p */
+    transition: transform 0.2s;
+}
+
+#itemsTiendas p:hover {
+    transform: translateY(-5px); /* Efecto de elevación al pasar el mouse */
+}
+
+/* Estilo de los Labels generados por JS */
+#itemsTiendas label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #d63384;
+    font-size: 1.1rem;
+}
+
+/* Estilo de los Inputs generados por JS */
+#itemsTiendas input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+    box-sizing: border-box; /* Para que el padding no rompa el ancho */
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#itemsTiendas input:focus {
+    border-color: var(--primary);
+}
+
+/* --- CLASES DE ESTADO (Mayor / Menor) --- */
+/* Estas son las clases que tu JS agrega/quita */
+
+.menuInputMayor {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+    color: #155724;
+    font-weight: bold;
+    box-shadow: 0 0 8px rgba(40, 167, 69, 0.2);
+}
+
+.menuInputMenor {
+    background-color: #f8d7da !important;
+    border-color: #dc3545 !important;
+    color: #721c24;
+    font-weight: bold;
+    box-shadow: 0 0 8px rgba(220, 53, 69, 0.2);
+}
+
+/* --- PARTE INFERIOR (Botón y Resultado) --- */
+.panel-resultados {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: inline-block;
+    width: 100%;
+    max-width: 500px;
+}
+
+#parrafoSalida {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 15px;
+    min-height: 1.5rem;
+}
+
+.btn-calcular {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 40px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.btn-calcular:hover {
+    background-color: #ff6b85;
+    transform: scale(1.05);
+}
+
+.btn-calcular:active {
+    transform: scale(0.95);
+}

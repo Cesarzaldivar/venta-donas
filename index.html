@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venta de Donuts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body onload="crearTiendas('itemsTiendas', 0, 8)">
+    
+    <div class="main-wrapper">
+        <h1 class="titulo">🍩 Venta de MaDona 🍩</h1>
+
+        <div id="itemsTiendas"></div>
+
+        <div class="panel-resultados">
+            <p id="parrafoSalida">Ingresa los datos...</p>
+            <button onclick="calcular()" class="btn-calcular">Calcular Ventas</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
